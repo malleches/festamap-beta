@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#03111C"/><stop offset="0.58" stop-color="#0B2D42"/><stop offset="1" stop-color="#12435B"/></linearGradient>
+    <linearGradient id="heat" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1DD3B0"/><stop offset="0.5" stop-color="#FF9F1C"/><stop offset="1" stop-color="#FF5A3D"/></linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <g opacity="0.16" stroke="white" stroke-width="1">
+    <path d="M0 120 C360 40 780 230 1600 100" fill="none"/><path d="M0 240 C360 160 780 350 1600 220" fill="none"/><path d="M0 360 C360 280 780 470 1600 340" fill="none"/><path d="M0 480 C360 400 780 590 1600 460" fill="none"/><path d="M0 600 C360 520 780 710 1600 580" fill="none"/><path d="M0 720 C360 640 780 830 1600 700" fill="none"/><path d="M0 840 C360 760 780 950 1600 820" fill="none"/>
+    <path d="M120 0 C-10 260 220 520 60 900" fill="none"/><path d="M280 0 C150 260 380 520 220 900" fill="none"/><path d="M440 0 C310 260 540 520 380 900" fill="none"/><path d="M600 0 C470 260 700 520 540 900" fill="none"/><path d="M760 0 C630 260 860 520 700 900" fill="none"/><path d="M920 0 C790 260 1020 520 860 900" fill="none"/><path d="M1080 0 C950 260 1180 520 1020 900" fill="none"/><path d="M1240 0 C1110 260 1340 520 1180 900" fill="none"/><path d="M1400 0 C1270 260 1500 520 1340 900" fill="none"/><path d="M1560 0 C1430 260 1660 520 1500 900" fill="none"/>
+  </g>
+  <circle cx="1220" cy="245" r="165" fill="#FF9F1C" opacity="0.20"/>
+  <circle cx="1280" cy="330" r="245" fill="#1DD3B0" opacity="0.11"/>
+  <g transform="translate(120,110)">
+  <rect width="100%" height="100%" fill="#03111C"/>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1DD3B0"/>
+      <stop offset="0.55" stop-color="#FF9F1C"/>
+      <stop offset="1" stop-color="#FF5A3D"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="12" stdDeviation="10" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <g transform="translate(62,48)" filter="url(#shadow)">
+    <path d="M76 0 L152 44 L152 132 L76 176 L0 132 L0 44 Z" fill="#0B2D42" stroke="#FFFFFF" stroke-width="5"/>
+    <path d="M76 22 C106 22 130 46 130 76 C130 112 91 143 76 154 C61 143 22 112 22 76 C22 46 46 22 76 22 Z" fill="url(#g)"/>
+    <circle cx="76" cy="74" r="23" fill="#FFFFFF" opacity="0.92"/>
+    <path d="M31 126 C59 104 92 100 122 116" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.72"/>
+    <path d="M46 145 C78 124 109 127 139 145" fill="none" stroke="#1DD3B0" stroke-width="4" stroke-linecap="round" opacity="0.92"/>
+    <circle cx="123" cy="34" r="13" fill="#FF9F1C"/>
+  </g>
+  <g font-family="Sora, Inter, Arial, sans-serif">
+    <text x="240" y="108" font-size="76" font-weight="800" fill="#FFFFFF" letter-spacing="-2">FestaMap</text>
+    <text x="630" y="108" font-size="28" font-weight="700" fill="#FFCC7B" letter-spacing="0.5">by Incubadoo</text>
+    <text x="240" y="160" font-size="24" font-weight="500" fill="#AEEADF">Mediterranean Event Intelligence</text>
+  </g>
+</g>
+  <text x="124" y="520" font-family="Sora, Inter, Arial, sans-serif" font-size="78" font-weight="800" fill="white" letter-spacing="-2">La fiesta local,
+ordenada en un mapa vivo.</text>
+  <text x="128" y="660" font-family="Inter, Arial, sans-serif" font-size="32" fill="#DDEFEA">Eventos, fotos y señales editoriales para La Safor y la Marina Alta.</text>
+  <rect x="125" y="724" width="420" height="8" rx="4" fill="url(#heat)"/>
+  <text x="128" y="800" font-family="Inter, Arial, sans-serif" font-size="24" fill="#B6D8D1">Mediterranean Event Intelligence · Incubadoo</text>
+</svg>

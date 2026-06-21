@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="420" viewBox="0 0 700 420">
+  
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1DD3B0"/>
+      <stop offset="0.55" stop-color="#FF9F1C"/>
+      <stop offset="1" stop-color="#FF5A3D"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="12" stdDeviation="10" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <g transform="translate(250,40)" filter="url(#shadow)">
+    <path d="M76 0 L152 44 L152 132 L76 176 L0 132 L0 44 Z" fill="#FFF9EF" stroke="#0B2D42" stroke-width="5"/>
+    <path d="M76 22 C106 22 130 46 130 76 C130 112 91 143 76 154 C61 143 22 112 22 76 C22 46 46 22 76 22 Z" fill="url(#g)"/>
+    <circle cx="76" cy="74" r="23" fill="#FFFFFF" opacity="0.92"/>
+    <path d="M31 126 C59 104 92 100 122 116" fill="none" stroke="#0B2D42" stroke-width="5" stroke-linecap="round" opacity="0.72"/>
+    <path d="M46 145 C78 124 109 127 139 145" fill="none" stroke="#1DD3B0" stroke-width="4" stroke-linecap="round" opacity="0.92"/>
+    <circle cx="123" cy="34" r="13" fill="#FF9F1C"/>
+  </g>
+  <g font-family="Sora, Inter, Arial, sans-serif">
+    <text x="80" y="250" font-size="76" font-weight="800" fill="#071827" letter-spacing="-2">FestaMap</text>
+    <text x="80" y="312" font-size="28" font-weight="700" fill="#FF5A3D" letter-spacing="0.5">by Incubadoo</text>
+    <text x="80" y="352" font-size="24" font-weight="500" fill="#195D79">Mediterranean Event Intelligence</text>
+  </g>
+</svg>

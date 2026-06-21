@@ -1,0 +1,20 @@
+{
+  "name": "FestaMap",
+  "lockup": "FestaMap by Incubadoo",
+  "tagline": "Mediterranean Event Intelligence",
+  "descriptor": "Mapa editorial de eventos, fiestas y vida local.",
+  "incubadoo_line": "Boutique Bridge Between Art & Science",
+  "palette": {
+    "ink": "#071827",
+    "deep_sea": "#0B2D42",
+    "science_blue": "#195D79",
+    "aqua_signal": "#1DD3B0",
+    "solar_orange": "#FF9F1C",
+    "coral_pulse": "#FF5A3D",
+    "sand": "#F5E7CF",
+    "paper": "#FFF9EF",
+    "mist": "#E9F2F0",
+    "white": "#FFFFFF",
+    "night": "#03111C"
+  }
+}

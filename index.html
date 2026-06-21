@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FestaMap by Incubadoo · Beta real</title>
+  <meta name="description" content="Beta funcional de FestaMap: mapa editorial de eventos, fiestas y vida local para La Safor y Marina Alta, con piloto Kiosko Replanell." />
+  <meta name="theme-color" content="#03111C" />
+  <meta property="og:title" content="FestaMap by Incubadoo" />
+  <meta property="og:description" content="La fiesta local ordenada en un mapa vivo. Beta real con piloto Replanell." />
+  <meta property="og:image" content="/assets/png/social-card.png" />
+  <link rel="icon" href="/assets/svg/app-icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/assets/png/app-icon.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="preconnect" href="https://unpkg.com" />
+  <link rel="preconnect" href="https://tile.openstreetmap.org" />
+  <link rel="preconnect" href="https://api.qrserver.com" />
+  <link rel="preconnect" href="https://maps.googleapis.com" />
+  <link rel="preconnect" href="https://maps.gstatic.com" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIINfQOcCIgU9nLcsLLmGMo89PN4RbSgcgI=" crossorigin="" />
+  <link rel="stylesheet" href="/assets/festamap-brand-tokens.css" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Navegación principal">
+      <a class="brand" href="#mapa" data-view-link="mapa" aria-label="FestaMap inicio">
+        <img src="/assets/svg/logo-reversed.svg" alt="FestaMap by Incubadoo" />
+      </a>
+      <div class="beta-pill"><span></span> Beta real · local first</div>
+      <nav class="main-nav">
+        <button class="nav-item active" data-view="mapa">🗺️ Mapa vivo</button>
+        <button class="nav-item" data-view="replanell">🌊 Replanell</button>
+        <button class="nav-item" data-view="publicar">➕ Publicar</button>
+        <button class="nav-item" data-view="editorial">🧭 Mesa editorial</button>
+        <button class="nav-item" data-view="fuentes">🔎 Fuentes</button>
+        <button class="nav-item" data-view="beta">🚀 Salir a vender</button>
+      </nav>
+      <section class="sidebar-card compact">
+        <p class="eyebrow">Radar activo</p>
+        <h2>La Safor + Marina Alta</h2>
+        <p>Eventos verificados, candidatos sociales y ficha piloto para chiringuitos.</p>
+        <button class="small-action" id="resetDemoBtn">Reiniciar datos beta</button>
+      </section>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Mediterranean Event Intelligence</p>
+          <h1 id="viewTitle">Mapa vivo editorial</h1>
+        </div>
+        <div class="top-actions">
+          <button class="ghost" id="installBtn" hidden>Instalar</button>
+          <button class="primary" data-jump="publicar">Publicar evento</button>
+        </div>
+      </header>
+
+      <section class="view active" id="view-mapa" data-title="Mapa vivo editorial">
+        <div class="hero-strip">
+          <div>
+            <p class="eyebrow">FestaMap by Incubadoo</p>
+            <h2>La fiesta local, ordenada en un mapa vivo.</h2>
+            <p>Una beta real para vender: eventos, fuentes, estados editoriales, QR, Replanell y publicación local sin depender aún de Base44.</p>
+          </div>
+          <div class="hero-stats">
+            <div><strong id="statTotal">0</strong><span>eventos</span></div>
+            <div><strong id="statVerified">0</strong><span>verificados</span></div>
+            <div><strong id="statCandidates">0</strong><span>candidatos</span></div>
+            <div><strong id="statReplanell">0</strong><span>Replanell</span></div>
+          </div>
+        </div>
+
+        <section class="map-layout">
+          <aside class="event-panel">
+            <div class="search-box">
+              <input id="searchInput" type="search" placeholder="Buscar: Replanell, tardeo, Oliva, música…" />
+            </div>
+            <div class="filter-row" id="quickFilters">
+              <button class="chip active" data-quick="all">Todo</button>
+              <button class="chip" data-quick="today">Hoy</button>
+              <button class="chip" data-quick="tomorrow">Mañana</button>
+              <button class="chip" data-quick="weekend">Finde</button>
+              <button class="chip" data-quick="replanell">Replanell</button>
+              <button class="chip" data-quick="tardeo">Tardeo</button>
+              <button class="chip" data-quick="musica">Música</button>
+              <button class="chip" data-quick="40plus">40+/50+</button>
+              <button class="chip" data-quick="verified">Verificados</button>
+              <button class="chip" data-quick="candidate">Candidatos</button>
+            </div>
+            <div class="select-grid">
+              <label>Comarca<select id="comarcaFilter"><option value="all">Todas</option><option>La Safor</option><option>Marina Alta</option></select></label>
+              <label>Estado<select id="statusFilter"><option value="all">Todos</option><option value="verified_source">Verificado fuente</option><option value="verified_manual">Verificado manual</option><option value="candidate_social">Candidato social</option><option value="needs_review">Pendiente</option></select></label>
+              <label>Categoría<select id="categoryFilter"><option value="all">Todas</option></select></label>
+            </div>
+            <div class="event-list" id="eventList" aria-live="polite"></div>
+          </aside>
+          <section class="map-card">
+            <div class="map-toolbar">
+              <div>
+                <strong>Mapa editorial</strong>
+                <span id="mapSubtitle">fuentes + candidatos + calor</span>
+              </div>
+              <div class="map-tools">
+                <label class="toggle"><input type="checkbox" id="heatToggle" checked /> calor</label>
+                <label class="toggle"><input type="checkbox" id="photoToggle" /> fotos</label>
+              </div>
+            </div>
+            <div id="map" role="region" aria-label="Mapa de eventos"></div>
+            <div class="map-fallback" id="mapFallback" hidden>Mapa no disponible. La lista sigue funcionando.</div>
+          </section>
+        </section>
+      </section>
+
+      <section class="view" id="view-replanell" data-title="Piloto Kiosko Replanell">
+        <div class="replanell-hero">
+          <div class="replanell-copy">
+            <p class="eyebrow">Piloto comercial · Playa Rabdells</p>
+            <h2>Kiosko Replanell: el tardeo que no debe perderse en Instagram.</h2>
+            <p>La comida atrae; la copa, la música y la brisa venden. Esta pantalla convierte el cartel, el QR de mesa y el mapa en reserva directa.</p>
+            <div class="cta-row">
+              <a class="primary link-btn" id="replanellWhatsapp" target="_blank" rel="noopener">Reservar por WhatsApp</a>
+              <a class="ghost link-btn" href="tel:+34608636136">Llamar</a>
+              <button class="ghost" data-jump="mapa" data-filter-jump="replanell">Ver en mapa</button>
+            </div>
+          </div>
+          <div class="qr-card">
+            <img id="qrImg" alt="QR FestaMap Replanell" />
+            <p>QR para barra, carta, cartel, servilletero o stories.</p>
+            <button class="small-action" id="copyReplanellUrl">Copiar URL beta</button>
+          </div>
+        </div>
+        <div class="two-columns">
+          <section class="card-section">
+            <h3>Agenda Replanell</h3>
+            <div id="replanellEvents" class="mini-list"></div>
+          </section>
+          <section class="card-section">
+            <h3>Propuesta al local</h3>
+            <ul class="plain-list">
+              <li><strong>Menos clics:</strong> QR → agenda → WhatsApp.</li>
+              <li><strong>Más caja:</strong> copas, música y tardeo como producto central.</li>
+              <li><strong>Más claro:</strong> público 40+/50+ que busca ambiente de su edad.</li>
+              <li><strong>Más control:</strong> publicación editorial, no ruido social.</li>
+            </ul>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" id="view-publicar" data-title="Publicar evento">
+        <div class="form-grid">
+          <form class="card-section" id="eventForm">
+            <p class="eyebrow">Alta rápida · modo beta</p>
+            <h2>Añadir evento al mapa</h2>
+            <p class="form-hint">En esta beta se guarda en el navegador y se puede exportar a JSON/CSV. Es la antesala del panel con Supabase.</p>
+            <div class="form-row two">
+              <label>Título<input name="title" required placeholder="Ej. Concierto acústico Replanell" /></label>
+              <label>Fecha<input name="date" type="date" required /></label>
+            </div>
+            <div class="form-row three">
+              <label>Hora<input name="time" type="time" /></label>
+              <label>Categoría<input name="category" placeholder="Chiringuito, concierto…" /></label>
+              <label>Estado<select name="status"><option value="needs_review">Pendiente</option><option value="candidate_social">Candidato social</option><option value="verified_manual">Verificado manual</option><option value="verified_source">Verificado fuente</option></select></label>
+            </div>
+            <div class="form-row two">
+              <label>Municipio<input name="municipality" list="municipios" placeholder="Oliva" /></label>
+              <label>Comarca<select name="comarca"><option>La Safor</option><option>Marina Alta</option></select></label>
+            </div>
+            <div class="form-row two">
+              <label>Latitud<input name="lat" type="number" step="0.0001" placeholder="auto por municipio" /></label>
+              <label>Longitud<input name="lng" type="number" step="0.0001" placeholder="auto por municipio" /></label>
+            </div>
+            <label>Resumen<textarea name="summary" rows="4" placeholder="Qué pasa, para quién y por qué merece salir en el mapa."></textarea></label>
+            <div class="form-row two">
+              <label>Fuente URL<input name="sourceUrl" type="url" placeholder="https://…" /></label>
+              <label>Etiquetas<input name="tags" placeholder="replanell, tardeo, música, 40plus" /></label>
+            </div>
+            <div class="form-row two">
+              <label>WhatsApp<input name="whatsapp" placeholder="34608636136" /></label>
+              <label>Precio<input name="price" placeholder="Gratis / consumo / entrada" /></label>
+            </div>
+            <button class="primary" type="submit">Guardar en beta</button>
+          </form>
+          <section class="card-section">
+            <h3>Fotos beta</h3>
+            <p>Prueba de capa social segura: la foto queda solo en este navegador hasta conectar Supabase Storage.</p>
+            <form id="photoForm" class="photo-form">
+              <input type="file" name="photo" accept="image/*" />
+              <input name="caption" placeholder="Pie de foto" />
+              <input name="municipality" placeholder="Municipio" />
+              <button class="small-action" type="submit">Añadir foto local</button>
+            </form>
+            <div id="photoWall" class="photo-wall"></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" id="view-editorial" data-title="Mesa editorial">
+        <div class="editorial-grid">
+          <section class="card-section">
+            <div class="section-head">
+              <div><p class="eyebrow">Radar + Places + CSV + revisión</p><h2>Candidatos</h2></div>
+              <div class="section-actions">
+                <button class="small-action" id="runPlacesBtn">Radar Places</button>
+                <button class="small-action" id="runRadarBtn">Radar beta</button>
+              </div>
+            </div>
+            <div class="places-radar-panel">
+              <label>Buscar locales con Google Places
+                <input id="placesQuery" placeholder="Ej. chiringuitos música en vivo Playa de Oliva" />
+              </label>
+              <div class="places-presets">
+                <button class="ghost" type="button" data-places-query="chiringuitos música en vivo Playa de Oliva">Chiringuitos Oliva</button>
+                <button class="ghost" type="button" data-places-query="bares música en vivo La Safor">Música La Safor</button>
+                <button class="ghost" type="button" data-places-query="pubs terrazas tardeo Gandia">Tardeo Gandia</button>
+              </div>
+              <p class="form-hint">Places detecta lugares, no eventos. Entran como candidatos de sede para revisión editorial.</p>
+              <div id="placesRadarResults" class="places-results"></div>
+            </div>
+            <div id="candidateList" class="candidate-list"></div>
+          </section>
+          <section class="card-section">
+            <h2>Operaciones</h2>
+            <div class="ops-grid">
+              <button class="ghost" id="exportJsonBtn">Exportar JSON</button>
+              <button class="ghost" id="exportCsvBtn">Exportar CSV</button>
+              <button class="ghost" id="downloadSourcesBtn">Descargar fuentes</button>
+              <button class="ghost" id="clearLocalBtn">Borrar añadidos locales</button>
+            </div>
+            <label class="paste-box">Pegar CSV simple<textarea id="csvPaste" rows="8" placeholder="title,date,time,municipality,category,sourceUrl"></textarea></label>
+            <button class="primary" id="importCsvBtn">Importar CSV como pendientes</button>
+            <div class="audit-box" id="auditBox"></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" id="view-fuentes" data-title="Fuentes y trazabilidad">
+        <div class="source-layout">
+          <section class="card-section">
+            <h2>Fuentes cargadas</h2>
+            <p>La regla es sencilla: buscar mucho, publicar con criterio. Social entra como candidato; fuente oficial o editorial entra verificada.</p>
+            <div id="sourceList" class="source-list"></div>
+          </section>
+          <section class="card-section">
+            <h2>Reglas de publicación</h2>
+            <ol class="rules-list">
+              <li>Evento social sin fecha/hora clara → candidato.</li>
+              <li>Ayuntamiento, turismo, organizador o prensa local → verificado fuente.</li>
+              <li>Chiringuito piloto → ficha comercial + WhatsApp + QR.</li>
+              <li>Google Places → censo de locales y sedes candidatas; nunca evento confirmado por sí solo.</li>
+              <li>Antes de vender ticketing o reserva cerrada → doble confirmación.</li>
+            </ol>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" id="view-beta" data-title="Versión beta para vender">
+        <div class="sales-hero">
+          <p class="eyebrow">Cinco sombreros para salir a vender</p>
+          <h2>Beta real, no promesa: mapa, agenda, Replanell, QR y mesa editorial.</h2>
+          <p>El objetivo no es enseñar tecnología: es que un chiringuito entienda, en dos minutos, que puede llenar mejor su tardeo.</p>
+        </div>
+        <div class="hat-grid">
+          <article><span>🔵</span><h3>Azul · foco</h3><p>Producto vendible: landing + mapa + ficha local + botón reserva + panel editorial.</p></article>
+          <article><span>⚪</span><h3>Blanco · datos</h3><p>Eventos semilla con fuente, estado, fecha, lugar, mapa y trazabilidad.</p></article>
+          <article><span>🟡</span><h3>Amarillo · valor</h3><p>Más visibilidad, menos fricción y más caja en copas/tardeo para clientes 40+/50+.</p></article>
+          <article><span>⚫</span><h3>Negro · riesgos</h3><p>Redes incompletas, cambios de horario y datos sociales: por eso existe la mesa editorial.</p></article>
+          <article><span>🟢</span><h3>Verde · siguiente salto</h3><p>Multi-local, Supabase, analítica QR, alertas, importación semiautomática y venta por comarca.</p></article>
+        </div>
+        <section class="card-section roadmap">
+          <h2>Siguiente beta comercial</h2>
+          <p><strong>Beta 0.6:</strong> Google Maps + Radar Places server-side + mesa editorial. El siguiente puerto es Supabase: login, altas por local, analítica QR y persistencia multi-tenant.</p>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <datalist id="municipios"></datalist>
+
+  <div class="mobile-nav" aria-label="Navegación móvil">
+    <button class="active" data-view="mapa">Mapa</button>
+    <button data-view="replanell">Replanell</button>
+    <button data-view="publicar">Publicar</button>
+    <button data-view="editorial">Mesa</button>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/config.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="/app.js"></script>
+</body>
+</html>

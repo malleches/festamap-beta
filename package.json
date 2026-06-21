@@ -1,0 +1,11 @@
+{
+  "name": "festamap-real-beta-googlemaps-places",
+  "version": "0.6.0-beta",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build-config.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

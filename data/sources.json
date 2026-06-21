@@ -1,0 +1,47 @@
+[
+  {
+    "id": "replanell_ig_profile",
+    "name": "Kiosko Replanell · Instagram público",
+    "type": "social",
+    "url": "https://www.instagram.com/kiosko_replanell/",
+    "status": "candidate_social",
+    "summary": "Perfil público: xiringuito único en la Playa de Oliva, buena música rock, cerveza/birra fresca, paellas y brisa marina. Incluye reserva por WhatsApp +34608636136.",
+    "usePolicy": "Usar como radar social. Confirmar fecha, hora y cartel antes de marcar eventos como verificados."
+  },
+  {
+    "id": "replanell_social_reserva",
+    "name": "Kiosko Replanell · reserva social",
+    "type": "social",
+    "url": "https://www.instagram.com/p/C8KEoF2offY/",
+    "status": "candidate_social",
+    "summary": "Publicación pública con ubicación Playa de Oliva / Platja Rabdells y teléfono +34 608 63 61 36.",
+    "usePolicy": "Datos de contacto y ubicación comercial; no convertir publicaciones antiguas en eventos sin revisión."
+  },
+  {
+    "id": "oliva_turismo_fira",
+    "name": "Oliva Turismo · Fira i Festes 2026",
+    "type": "official",
+    "url": "https://olivaturismo.com/oliva/web_php/index.php?contenido=esdeveniments_coconut&idEsdev=455&title=feria-y-fiestas-oliva-2026",
+    "status": "verified_source",
+    "summary": "Fuente turística oficial para Fira i Festes d’Oliva 2026. La programación puede estar sujeta a cambios.",
+    "usePolicy": "Fuente preferente para eventos municipales de Oliva."
+  },
+  {
+    "id": "ser_safor_weekend",
+    "name": "Cadena SER · ¿Qué hacer este fin de semana en La Safor?",
+    "type": "press_agenda",
+    "url": "https://cadenaser.com/comunitat-valenciana/2026/06/19/que-hacer-este-fin-de-semana-en-la-safor-radio-gandia/",
+    "status": "verified_source",
+    "summary": "Agenda sociocultural de La Safor publicada el 19/06/2026 con eventos en Gandia, Tavernes, Oliva, Daimús, L’Alqueria, Barx, Potries y Bellreguard.",
+    "usePolicy": "Buena fuente editorial. Reconfirmar datos sensibles con ayuntamientos u organizadores antes de venta o ticketing."
+  },
+  {
+    "id": "ser_del_poble",
+    "name": "Cadena SER · Del Poble Fest 2026",
+    "type": "press",
+    "url": "https://cadenaser.com/comunitat-valenciana/2026/06/19/del-poble-fest-inicia-la-cuenta-atras-para-convertir-tavernes-de-la-valldigna-en-uno-de-los-grandes-epicentros-musicales-del-verano-radio-denia/",
+    "status": "verified_source",
+    "summary": "Artículo sobre Del Poble Fest 2026 en Tavernes de la Valldigna, 19 y 20 de junio, con música, gastronomía, descanso, DJs y artistas nacionales.",
+    "usePolicy": "Válido para contextualizar festival; horarios exactos y entradas deben enlazar al organizador."
+  }
+]

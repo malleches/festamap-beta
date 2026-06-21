@@ -1,0 +1,14 @@
+{
+  "name": "FestaMap by Incubadoo",
+  "short_name": "FestaMap",
+  "description": "Mapa editorial de eventos, fiestas y vida local. Beta real con piloto Replanell.",
+  "start_url": "/#mapa",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FFF9EF",
+  "theme_color": "#03111C",
+  "icons": [
+    { "src": "/assets/png/app-icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/assets/svg/app-icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

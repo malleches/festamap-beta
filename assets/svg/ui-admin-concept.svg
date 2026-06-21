@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF9EF"/><stop offset="1" stop-color="#E9F2F0"/></linearGradient>
+    <linearGradient id="heat" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1DD3B0"/><stop offset="0.65" stop-color="#FF9F1C"/><stop offset="1" stop-color="#FF5A3D"/></linearGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <text x="76" y="92" font-family="Sora, Inter, Arial, sans-serif" font-size="42" font-weight="800" fill="#071827">Admin editorial desk</text>
+  <text x="76" y="130" font-family="Inter, Arial, sans-serif" font-size="20" fill="#195D79">FestaMap by Incubadoo · dirección visual v1</text>
+  <rect x="70" y="170" width="1460" height="760" rx="38" fill="white" stroke="#DDE8E5"/>
+  <rect x="70" y="170" width="1460" height="76" rx="38" fill="#03111C"/>
+  <text x="108" y="220" font-family="Sora, Arial" font-size="34" font-weight="800" fill="white">FestaMap</text>
+  <text x="282" y="220" font-family="Inter, Arial" font-size="17" font-weight="700" fill="#FF9F1C">by Incubadoo</text>
+  <rect x="1180" y="188" width="305" height="40" rx="20" fill="#0B2D42" stroke="#1DD3B0"/>
+  <text x="1210" y="214" font-family="Inter, Arial" font-size="16" fill="#DDFCF5">Discovery · Admin · CISO ready</text>
+  <rect x="102" y="282" width="405" height="604" rx="28" fill="#FBF7EF" stroke="#E7DBCB"/>
+  <text x="138" y="340" font-family="Sora, Arial" font-size="30" font-weight="800" fill="#071827">Candidatos</text>
+  <text x="138" y="374" font-family="Inter, Arial" font-size="17" fill="#195D79">Radar, CSV y revisión editorial</text>
+  <rect x="138" y="420" width="322" height="70" rx="18" fill="white" stroke="#E4E9E7"/><circle cx="168" cy="455" r="11" fill="#1DD3B0"/><text x="194" y="448" font-family="Inter, Arial" font-size="17" font-weight="700" fill="#071827">Moros i Cristians</text><text x="194" y="474" font-family="Inter, Arial" font-size="13" fill="#195D79">Oliva · 22:30</text><rect x="138" y="516" width="322" height="70" rx="18" fill="white" stroke="#E4E9E7"/><circle cx="168" cy="551" r="11" fill="#FF9F1C"/><text x="194" y="544" font-family="Inter, Arial" font-size="17" font-weight="700" fill="#071827">Verbena</text><text x="194" y="570" font-family="Inter, Arial" font-size="13" fill="#195D79">Dénia · 23:00</text><rect x="138" y="612" width="322" height="70" rx="18" fill="white" stroke="#E4E9E7"/><circle cx="168" cy="647" r="11" fill="#FF5A3D"/><text x="194" y="640" font-family="Inter, Arial" font-size="17" font-weight="700" fill="#071827">Chiringuito</text><text x="194" y="666" font-family="Inter, Arial" font-size="13" fill="#195D79">Xeraco · 20:00</text><rect x="138" y="708" width="322" height="70" rx="18" fill="white" stroke="#E4E9E7"/><circle cx="168" cy="743" r="11" fill="#195D79"/><text x="194" y="736" font-family="Inter, Arial" font-size="17" font-weight="700" fill="#071827">Fira local</text><text x="194" y="762" font-family="Inter, Arial" font-size="13" fill="#195D79">Pego · 19:30</text><rect x="138" y="804" width="322" height="70" rx="18" fill="white" stroke="#E4E9E7"/><circle cx="168" cy="839" r="11" fill="#1DD3B0"/><text x="194" y="832" font-family="Inter, Arial" font-size="17" font-weight="700" fill="#071827">Moros i Cristians</text><text x="194" y="858" font-family="Inter, Arial" font-size="13" fill="#195D79">Oliva · 22:30</text>
+  <rect x="548" y="282" width="934" height="604" rx="28" fill="#E9F2F0" stroke="#DCEBE7"/>
+  <g opacity="0.78" stroke="#B9D2CB" stroke-width="2">
+    <path d="M548 330 C760 270 980 380 1482 315" fill="none"/><path d="M548 420 C760 360 980 470 1482 405" fill="none"/><path d="M548 510 C760 450 980 560 1482 495" fill="none"/><path d="M548 600 C760 540 980 650 1482 585" fill="none"/><path d="M548 690 C760 630 980 740 1482 675" fill="none"/><path d="M548 780 C760 720 980 830 1482 765" fill="none"/>
+    <path d="M640 282 C560 470 740 630 600 886" fill="none"/><path d="M760 282 C680 470 860 630 720 886" fill="none"/><path d="M880 282 C800 470 980 630 840 886" fill="none"/><path d="M1000 282 C920 470 1100 630 960 886" fill="none"/><path d="M1120 282 C1040 470 1220 630 1080 886" fill="none"/><path d="M1240 282 C1160 470 1340 630 1200 886" fill="none"/><path d="M1360 282 C1280 470 1460 630 1320 886" fill="none"/>
+  </g>
+  <path d="M656 778 C792 690 886 752 1030 635 C1142 546 1265 560 1394 422" fill="none" stroke="#0B2D42" stroke-width="10" stroke-linecap="round" opacity="0.33"/>
+  <g><circle cx="740" cy="704" r="18" fill="#FF9F1C" opacity="0.83"/><circle cx="740" cy="704" r="30" fill="#FF9F1C" opacity="0.13"/></g><g><circle cx="898" cy="626" r="22" fill="#FF5A3D" opacity="0.83"/><circle cx="898" cy="626" r="34" fill="#FF5A3D" opacity="0.13"/></g><g><circle cx="1090" cy="548" r="19" fill="#1DD3B0" opacity="0.83"/><circle cx="1090" cy="548" r="31" fill="#1DD3B0" opacity="0.13"/></g><g><circle cx="1276" cy="502" r="24" fill="#FF9F1C" opacity="0.83"/><circle cx="1276" cy="502" r="36" fill="#FF9F1C" opacity="0.13"/></g><g><circle cx="1360" cy="424" r="17" fill="#FF5A3D" opacity="0.83"/><circle cx="1360" cy="424" r="29" fill="#FF5A3D" opacity="0.13"/></g><g><circle cx="780" cy="462" r="14" fill="#1DD3B0" opacity="0.83"/><circle cx="780" cy="462" r="26" fill="#1DD3B0" opacity="0.13"/></g><g><circle cx="1185" cy="706" r="19" fill="#195D79" opacity="0.83"/><circle cx="1185" cy="706" r="31" fill="#195D79" opacity="0.13"/></g>
+  <rect x="606" y="328" width="300" height="92" rx="24" fill="white" opacity="0.94"/>
+  <text x="632" y="366" font-family="Sora, Arial" font-size="24" font-weight="800" fill="#071827">Fuente verificada</text>
+  <text x="632" y="394" font-family="Inter, Arial" font-size="16" fill="#195D79">Aprobar antes de publicar</text>
+  <rect x="1122" y="777" width="310" height="62" rx="31" fill="url(#heat)"/>
+  <text x="1165" y="816" font-family="Inter, Arial" font-size="20" font-weight="800" fill="white">Publicar evento</text>
+</svg>

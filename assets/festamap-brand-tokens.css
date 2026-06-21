@@ -1,0 +1,25 @@
+:root {
+  --fm-ink: #071827;
+  --fm-night: #03111C;
+  --fm-deep-sea: #0B2D42;
+  --fm-science-blue: #195D79;
+  --fm-aqua-signal: #1DD3B0;
+  --fm-solar-orange: #FF9F1C;
+  --fm-coral-pulse: #FF5A3D;
+  --fm-sand: #F5E7CF;
+  --fm-paper: #FFF9EF;
+  --fm-mist: #E9F2F0;
+  --fm-white: #FFFFFF;
+  --fm-radius-card: 28px;
+  --fm-radius-pill: 999px;
+  --fm-shadow-soft: 0 20px 60px rgba(7,24,39,.14);
+  --fm-shadow-hover: 0 24px 80px rgba(7,24,39,.22);
+  --fm-font-display: Sora, Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --fm-font-body: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.fm-lockup { font-family: var(--fm-font-display); font-weight: 800; letter-spacing: -0.04em; }
+.fm-by-incubadoo { color: var(--fm-coral-pulse); font-weight: 700; letter-spacing: .02em; }
+.fm-card { border-radius: var(--fm-radius-card); background: rgba(255,255,255,.92); box-shadow: var(--fm-shadow-soft); }
+.fm-gradient { background: linear-gradient(135deg, var(--fm-aqua-signal), var(--fm-solar-orange) 58%, var(--fm-coral-pulse)); }
+.fm-map-surface { background: linear-gradient(135deg, var(--fm-paper), var(--fm-mist)); }
